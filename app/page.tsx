@@ -74,12 +74,23 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="border-b border-neutral-200 bg-white">
-        <div className="max-w-4xl mx-auto px-6 py-4">
-          <h1 className="text-xl font-semibold">FedRegs AI — OSHA</h1>
-          <p className="text-sm text-neutral-600 mt-0.5">
-            Natural-language Q&amp;A over 29 CFR Chapter XVII (OSHA workplace
-            safety regulations). Answers cite specific sections.
-          </p>
+        <div className="max-w-4xl mx-auto px-6 py-4 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-xl font-semibold">FedRegs AI — OSHA</h1>
+            <p className="text-sm text-neutral-600 mt-0.5">
+              Natural-language Q&amp;A over 29 CFR Chapter XVII (OSHA workplace
+              safety regulations). Answers cite specific sections.
+            </p>
+          </div>
+          <button
+            onClick={async () => {
+              await fetch("/api/logout", { method: "POST" });
+              window.location.href = "/login";
+            }}
+            className="text-xs text-neutral-500 hover:text-neutral-800 self-start shrink-0"
+          >
+            Sign out
+          </button>
         </div>
       </header>
 
